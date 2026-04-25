@@ -195,6 +195,11 @@ export class LicenseState {
 	}
 
 	getMaxActiveWorkflows() {
+		const override = process.env.N8N_OVERRIDE_ACTIVE_WORKFLOWS_LIMIT;
+		if (override !== undefined) {
+			const parsed = Number.parseInt(override, 10);
+			if (Number.isFinite(parsed)) return parsed;
+		}
 		return this.getValue('quota:activeWorkflows') ?? UNLIMITED_LICENSE_QUOTA;
 	}
 

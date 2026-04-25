@@ -418,6 +418,11 @@ export class License implements LicenseProvider {
 
 	/** @deprecated Use `LicenseState` instead. */
 	getTriggerLimit() {
+		const override = process.env.N8N_OVERRIDE_ACTIVE_WORKFLOWS_LIMIT;
+		if (override !== undefined) {
+			const parsed = Number.parseInt(override, 10);
+			if (Number.isFinite(parsed)) return parsed;
+		}
 		return this.getValue(LICENSE_QUOTAS.TRIGGER_LIMIT) ?? UNLIMITED_LICENSE_QUOTA;
 	}
 
